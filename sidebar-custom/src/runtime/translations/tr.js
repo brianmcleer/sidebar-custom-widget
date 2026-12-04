@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Hiçbir düzen bileşeni yok!",
         unknownError: "Bilinmeyen hata",
         unserializableError: "Başarısız olmayan hata",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Başlamak için araç çubuğundan bir araç seçin",
+        panelHeaderPin: "Sabitle",
+        panelHeaderPinOpen: "Açık sabitle",
+        panelHeaderUnpin: "Sabitlemeyi kaldır",
+        panelHeaderClose: "Kapat"
       })
     }
   }

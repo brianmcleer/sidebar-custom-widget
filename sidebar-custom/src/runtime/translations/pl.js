@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Brak elementu układu!",
         unknownError: "nieznany błąd",
         unserializableError: "błąd niezserializowalny",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Wybierz narzędzie z paska narzędzi, aby rozpocząć",
+        panelHeaderPin: "Przypnij",
+        panelHeaderPinOpen: "Przypnij otwarty",
+        panelHeaderUnpin: "Odepnij",
+        panelHeaderClose: "Zamknij"
       })
     }
   }

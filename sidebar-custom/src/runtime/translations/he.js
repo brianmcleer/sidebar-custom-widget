@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "אין רכיב פריסה!",
         unknownError: "טעות לא ידועה",
         unserializableError: "טעות בלתי אפשרית",
-        online101: "באינטרנט 10.1."
+        online101: "באינטרנט 10.1.",
+        placeholderSelectTool: "בחר כלי מסרגל הכלים כדי להתחיל",
+        panelHeaderPin: "הצמד",
+        panelHeaderPinOpen: "הצמד פתוח",
+        panelHeaderUnpin: "בטל הצמדה",
+        panelHeaderClose: "סגור"
       })
     }
   }

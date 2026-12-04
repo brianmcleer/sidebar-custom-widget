@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Pas de composant de mise en page !",
         unknownError: "erreur inconnue",
         unserializableError: "Erreur non sérialisable",
-        online101: "En ligne 10.1."
+        online101: "En ligne 10.1.",
+        placeholderSelectTool: "Sélectionnez un outil dans la barre d'outils pour commencer",
+        panelHeaderPin: "Épingler",
+        panelHeaderPinOpen: "Épingler ouvert",
+        panelHeaderUnpin: "Détacher",
+        panelHeaderClose: "Fermer"
       })
     }
   }

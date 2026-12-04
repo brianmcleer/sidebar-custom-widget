@@ -11,5 +11,10 @@ export default {
   noLayoutComponent: 'No layout component!',
   unknownError: 'unknown error',
   unserializableError: 'unserializable error',
-  online101: 'Online 10.1.'
+  online101: 'Online 10.1.',
+  placeholderSelectTool: 'Select a tool from the toolbar to get started',
+  panelHeaderPin: 'Pin',
+  panelHeaderPinOpen: 'Pin open',
+  panelHeaderUnpin: 'Unpin',
+  panelHeaderClose: 'Close'
 }

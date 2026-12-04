@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Žádná součástka!",
         unknownError: "neznámá chyba",
         unserializableError: "neserializovatelná chyba",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Začněte výběrem nástroje na panelu nástrojů",
+        panelHeaderPin: "Připnout",
+        panelHeaderPinOpen: "Připnout otevřené",
+        panelHeaderUnpin: "Odepnout",
+        panelHeaderClose: "Zavřít"
       })
     }
   }

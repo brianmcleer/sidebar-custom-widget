@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "レイアウトコンポーネントなし!",
         unknownError: "未知のエラー",
         unserializableError: "unserializable エラー",
-        online101: "オンライン 10.1."
+        online101: "オンライン 10.1.",
+        placeholderSelectTool: "ツールバーからツールを選択して開始します",
+        panelHeaderPin: "固定",
+        panelHeaderPinOpen: "開いたまま固定",
+        panelHeaderUnpin: "固定解除",
+        panelHeaderClose: "閉じる"
       })
     }
   }

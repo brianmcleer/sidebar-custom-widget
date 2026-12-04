@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Nav izkārtojuma komponentes!",
         unknownError: "nezināma kļūda",
         unserializableError: "nepārspējama kļūda",
-        online101: "Tiešsaistē 10.1."
+        online101: "Tiešsaistē 10.1.",
+        placeholderSelectTool: "Lai sāktu, rīkjoslā izvēlieties rīku",
+        panelHeaderPin: "Piespraust",
+        panelHeaderPinOpen: "Piespraust atvērtu",
+        panelHeaderUnpin: "Atspraust",
+        panelHeaderClose: "Aizvērt"
       })
     }
   }

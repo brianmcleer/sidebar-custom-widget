@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Nincs elrendezési elem!",
         unknownError: "ismeretlen hiba",
         unserializableError: "nem sorozható hiba",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "A kezdéshez válasszon egy eszközt az eszköztárról",
+        panelHeaderPin: "Rögzítés",
+        panelHeaderPinOpen: "Rögzítés nyitva",
+        panelHeaderUnpin: "Rögzítés feloldása",
+        panelHeaderClose: "Bezárás"
       })
     }
   }

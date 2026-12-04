@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Nėra išdėstymo komponento!",
         unknownError: "nežinoma klaida",
         unserializableError: "nenustatoma klaida",
-        online101: "Internete 10.1."
+        online101: "Internete 10.1.",
+        placeholderSelectTool: "Norėdami pradėti, įrankių juostoje pasirinkite įrankį",
+        panelHeaderPin: "Prisegti",
+        panelHeaderPinOpen: "Prisegti atidarytą",
+        panelHeaderUnpin: "Atsegti",
+        panelHeaderClose: "Uždaryti"
       })
     }
   }

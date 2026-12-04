@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "레이아웃 구성 요소 없음!",
         unknownError: "알 수없는 오류",
         unserializableError: "unserializable 오류",
-        online101: "온라인 10.1."
+        online101: "온라인 10.1.",
+        placeholderSelectTool: "시작하려면 도구 모음에서 도구를 선택하세요",
+        panelHeaderPin: "고정",
+        panelHeaderPinOpen: "열린 상태로 고정",
+        panelHeaderUnpin: "고정 해제",
+        panelHeaderClose: "닫기"
       })
     }
   }

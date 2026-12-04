@@ -14,6 +14,7 @@ import { getSharedState } from '../shared-state'
 import { beacon } from '../shared/beacon'
 import type { BeaconHandle } from '../shared/beacon'
 import { __setIntl, __t } from './i18n-t'
+import { shouldReduceMotion } from '../shared/motion'
 
 interface ExtraProps {
     sidebarVisible: boolean
@@ -184,14 +185,7 @@ export default class Widget extends React.PureComponent<RuntimeProps> {
     private deepLinkKey (): string { return `sb_${this.props.id}` }
 
     private prefersReducedMotion (): boolean {
-        const cfg = this.props.config as any
-        const respect = (cfg?.respectReducedMotion ?? cfg?.get?.('respectReducedMotion')) ?? true
-        if (!respect) return false
-        try {
-            return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        } catch {
-            return false
-        }
+        return shouldReduceMotion(this.props.config)
     }
 
     private getKeyboardConfig (): { enabled: boolean, key: string, ctrl?: boolean, alt?: boolean, shift?: boolean } | undefined {
@@ -814,7 +808,7 @@ export default class Widget extends React.PureComponent<RuntimeProps> {
         if (animate && styleEl) {
             const sel = `.panel-container[data-sidebar-panel="${this.props.id}"]`
             styleEl.textContent += `
-                ${sel} { opacity: 0 !important; transition: opacity 150ms ease-out !important; pointer-events: none !important; }
+                ${sel} { opacity: 0 !important; transition: ${this.prefersReducedMotion() ? 'none' : 'opacity 150ms ease-out'} !important; pointer-events: none !important; }
             `
             setTimeout(() => this.doCleanupPanelStyles(), 160)
         } else {
@@ -979,11 +973,14 @@ export default class Widget extends React.PureComponent<RuntimeProps> {
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5">
           <path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
         </svg>
-        <span>Select a tool from the toolbar to get started</span>
+        <span></span>
       `
+            const label = el.querySelector('span')
+            if (label) label.textContent = __t('placeholderSelectTool')
             document.body.appendChild(el)
         }
 
+        const fade = this.prefersReducedMotion() ? 'none' : 'opacity 250ms ease-in'
         el.style.cssText = `
       position: fixed;
       top: ${rect.top}px; left: ${rect.left}px;
@@ -991,7 +988,7 @@ export default class Widget extends React.PureComponent<RuntimeProps> {
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       pointer-events: none; color: #6b7280; font-size: 14px; text-align: center;
       padding: 20px; gap: 8px; z-index: 10; background: rgba(255,255,255,0.85);
-      opacity: 0; transition: opacity 250ms ease-in;
+      opacity: 0; transition: ${fade};
     `
         requestAnimationFrame(() => { if (el) el.style.opacity = '1' })
     }
@@ -1090,10 +1087,21 @@ export default class Widget extends React.PureComponent<RuntimeProps> {
         if (!el) {
             el = document.createElement('div')
             el.id = id
-            el.innerHTML = `
-              <button type="button" data-act="pin" title="Pin open" aria-label="Pin open" style="cursor:pointer;border:none;padding:2px 8px;border-radius:4px;font-size:12px;line-height:1.4;">Pin</button>
-              <button type="button" data-act="close" title="Close" aria-label="Close" style="cursor:pointer;border:none;background:transparent;padding:2px 8px;border-radius:4px;font-size:16px;line-height:1;">&times;</button>
-            `
+            // Built with DOM calls (no innerHTML) so translated labels are set as text.
+            const pin = document.createElement('button')
+            pin.type = 'button'
+            pin.setAttribute('data-act', 'pin')
+            pin.style.cssText = 'cursor:pointer;border:none;padding:2px 8px;border-radius:4px;font-size:12px;line-height:1.4;'
+            pin.textContent = __t('panelHeaderPin')
+            const close = document.createElement('button')
+            close.type = 'button'
+            close.setAttribute('data-act', 'close')
+            close.title = __t('panelHeaderClose')
+            close.setAttribute('aria-label', __t('panelHeaderClose'))
+            close.style.cssText = 'cursor:pointer;border:none;background:transparent;padding:2px 8px;border-radius:4px;font-size:16px;line-height:1;'
+            close.textContent = '\u00d7'
+            el.appendChild(pin)
+            el.appendChild(close)
             document.body.appendChild(el)
             el.addEventListener('click', this.handleHeaderClick)
         }
@@ -1115,6 +1123,11 @@ export default class Widget extends React.PureComponent<RuntimeProps> {
         if (pinBtn) {
             pinBtn.style.background = this.pinned ? 'var(--sys-color-primary, #007ac2)' : 'transparent'
             pinBtn.style.color = this.pinned ? '#fff' : 'inherit'
+            // Toggle state for screen readers; the name says what a click does.
+            const name = __t(this.pinned ? 'panelHeaderUnpin' : 'panelHeaderPinOpen')
+            pinBtn.setAttribute('aria-pressed', this.pinned ? 'true' : 'false')
+            pinBtn.setAttribute('aria-label', name)
+            pinBtn.title = name
         }
     }
 

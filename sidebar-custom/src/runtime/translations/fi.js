@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Ei layout-komponenttia!",
         unknownError: "tuntematon virhe",
         unserializableError: "epätavallinen virhe",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Aloita valitsemalla työkalu työkaluriviltä",
+        panelHeaderPin: "Kiinnitä",
+        panelHeaderPinOpen: "Kiinnitä auki",
+        panelHeaderUnpin: "Irrota",
+        panelHeaderClose: "Sulje"
       })
     }
   }

@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Nema komponente!",
         unknownError: "nepoznata greška",
         unserializableError: "Neserijalizacijska greška",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Izaberite alatku na traci sa alatkama da biste započeli",
+        panelHeaderPin: "Zakači",
+        panelHeaderPinOpen: "Zakači otvoreno",
+        panelHeaderUnpin: "Otkači",
+        panelHeaderClose: "Zatvori"
       })
     }
   }

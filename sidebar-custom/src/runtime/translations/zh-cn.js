@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "没有布局组件 !",
         unknownError: "未知错误",
         unserializableError: "无序错误",
-        online101: "在线 10.1."
+        online101: "在线 10.1.",
+        placeholderSelectTool: "从工具栏中选择一个工具以开始",
+        panelHeaderPin: "固定",
+        panelHeaderPinOpen: "保持打开",
+        panelHeaderUnpin: "取消固定",
+        panelHeaderClose: "关闭"
       })
     }
   }

@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Tidak ada komponen tata letak!",
         unknownError: "galat tak dikenal",
         unserializableError: "kesalahan tidak serialisasi",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Pilih alat dari toolbar untuk memulai",
+        panelHeaderPin: "Sematkan",
+        panelHeaderPinOpen: "Sematkan terbuka",
+        panelHeaderUnpin: "Lepas sematan",
+        panelHeaderClose: "Tutup"
       })
     }
   }

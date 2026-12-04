@@ -307,6 +307,27 @@ class Setting extends React.PureComponent<Props & StateToProps, SettingState> {
         })
     }
 
+    // EB 1.22: resize limits in pixels; an empty box clears the limit.
+    updateResizeLimit = (key: 'min' | 'max', value: number) => {
+        const n = Number(value)
+        this.props.onSettingChange({
+            id: this.props.widgetId,
+            config: Number.isFinite(n) && n > 0 ? this.props.config.set(key, Math.round(n)) : (this.props.config as any).without(key)
+        })
+    }
+
+    updateMinSize = (value: number) => { this.updateResizeLimit('min', value) }
+    updateMaxSize = (value: number) => { this.updateResizeLimit('max', value) }
+
+    // EB 1.22: custom toggle tooltips; empty falls back to the default Collapse / Expand.
+    updateCollapseTooltip = (value: string) => {
+        this.props.onSettingChange({ id: this.props.widgetId, config: this.props.config.set('collapseTooltip', value) })
+    }
+
+    updateExpandTooltip = (value: string) => {
+        this.props.onSettingChange({ id: this.props.widgetId, config: this.props.config.set('expandTooltip', value) })
+    }
+
     updateSize = (value: LinearUnit) => {
         const { config } = this.props
         let newSize: string
@@ -624,6 +645,12 @@ class Setting extends React.PureComponent<Props & StateToProps, SettingState> {
                     <SettingRow tag='label' label={formatMessage('resizable')}>
                         <Switch checked={config.resizable} onChange={this.updateResizable} />
                     </SettingRow>
+                    {config.resizable && <SettingRow label={__t('minSizePx')}>
+                        <NumericInput aria-label={__t('minSizePx')} precision={0} min={0} size='sm' style={inputStyle} value={(config as any).min} onChange={this.updateMinSize} />
+                    </SettingRow>}
+                    {config.resizable && <SettingRow label={__t('maxSizePx')}>
+                        <NumericInput aria-label={__t('maxSizePx')} precision={0} min={0} size='sm' style={inputStyle} value={(config as any).max} onChange={this.updateMaxSize} />
+                    </SettingRow>}
                     <SettingRow label={formatMessage('defaultState')}>
                         <Select aria-label={formatMessage('defaultState')} size='sm' value={config.defaultState} onChange={this.updateDefaultState} style={inputStyle}>
                             <option value='1'>{formatMessage('expanded')}</option>
@@ -706,7 +733,7 @@ class Setting extends React.PureComponent<Props & StateToProps, SettingState> {
                                             disabled={this.state.scanning}
                                             css={css`white-space: nowrap;`}
                                         >
-                                            {this.state.scanning ? 'Scanning...' : __t("scan")}
+                                            {this.state.scanning ? __t("scanning") : __t("scan")}
                                         </Button>
                                     </div>
                                     {config.controllerWidgetId && config.controllerWidgetId !== '__pending__' && (
@@ -864,6 +891,26 @@ class Setting extends React.PureComponent<Props & StateToProps, SettingState> {
                         </SettingRow>
                         <SettingRow label={formatMessage('offsetY')}>
                             <NumericInput aria-label={formatMessage('offsetY')} precision={0} size='sm' style={inputStyle} value={config.toggleBtn.offsetY} onChange={this.updateControllerOffsetY} />
+                        </SettingRow>
+                        <SettingRow flow='wrap' label={formatMessage('collapseTooltip')}>
+                            <TextInput
+                                size='sm'
+                                aria-label={formatMessage('collapseTooltip')}
+                                className='w-100'
+                                placeholder={formatMessage('collapse')}
+                                defaultValue={config.collapseTooltip || ''}
+                                onAcceptValue={this.updateCollapseTooltip}
+                            />
+                        </SettingRow>
+                        <SettingRow flow='wrap' label={formatMessage('expandTooltip')}>
+                            <TextInput
+                                size='sm'
+                                aria-label={formatMessage('expandTooltip')}
+                                className='w-100'
+                                placeholder={formatMessage('expand')}
+                                defaultValue={config.expandTooltip || ''}
+                                onAcceptValue={this.updateExpandTooltip}
+                            />
                         </SettingRow>
                     </Collapse>
                 </SettingSection>

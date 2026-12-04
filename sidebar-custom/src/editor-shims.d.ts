@@ -62,6 +62,14 @@ declare module 'jimu-core' {
       afterWidgetCopied?: (...args: any[]) => any
       [key: string]: any
     }
+    // Builder operations extension point (EB 1.22): translatable config values.
+    interface BuilderOperationsExtension {
+      id: string
+      widgetId?: string
+      getTranslationKey?: (...args: any[]) => Promise<TranslationKey[]>
+      [key: string]: any
+    }
+    type TranslationKey = { [key: string]: any }
   }
   export type DuplicateContext = any
   export type IMSizeModeLayoutJson = any

@@ -51,7 +51,7 @@ If you clone the repository instead of using the zip, delete `sidebar-custom/src
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition 1.19 or 1.20 (React 19). EB 1.18 and earlier are not supported.
+- ArcGIS Experience Builder Developer Edition 1.22 (React 19, Maps SDK for JavaScript 5.2). 1.19 to 1.21 are no longer tested. EB 1.18 and earlier are not supported.
 
 ## Configuration
 
@@ -66,7 +66,7 @@ The widget is developed in the Experience Builder install, then synced into this
 powershell -ExecutionPolicy Bypass -File .\publish.ps1
 
 # Code update plus a new downloadable release
-powershell -ExecutionPolicy Bypass -File .\publish.ps1 -Release v1.21.0
+powershell -ExecutionPolicy Bypass -File .\publish.ps1 -Release v1.22.0
 ```
 
 The script mirrors the widget from the EB folder into the `sidebar-custom` subfolder (skipping `node_modules` and `.vs`), commits, pushes, and optionally cuts a versioned GitHub release with a downloadable zip. Keep the `manifest.json` and `package.json` versions in sync, and make tags increase and never repeat.

@@ -21,6 +21,8 @@ import { styleUtils, Loading } from 'jimu-ui'
 import { type IMSidebarConfig, SidebarType, CollapseSides, SidebarControllerPositions } from '../config'
 import { SidebarController } from './toggle-button'
 import { getSharedState } from '../shared-state'
+import { shouldReduceMotion } from '../shared/motion'
+import { clampResizeDelta } from './resize-limits'
 
 interface LayoutItemProps {
     // layoutId: string;
@@ -51,6 +53,11 @@ interface State {
 const animation = css`
   transition: all 200ms;
 `
+
+// Slide animation unless the OS asks for reduced motion and the config honors it.
+function slide (config: any, isResizing: boolean): any {
+  return isResizing || shouldReduceMotion(config) ? '' : animation
+}
 
 export abstract class BaseSidebarLayout extends React.PureComponent<SidebarProps, State> {
     declare readonly props: SidebarProps
@@ -149,6 +156,19 @@ export abstract class BaseSidebarLayout extends React.PureComponent<SidebarProps
         ))
     }
 
+    /** Configured panel size in pixels (needs domSize for a percentage size). */
+    protected configSizePx(): number {
+        const size: any = this.props.config?.size
+        if (utils.isPercentage(size)) return (parseFloat(size) * (this.domSize || 0)) / 100
+        return parseFloat(size)
+    }
+
+    /** Drag delta, clamped to the EB 1.22 min / max resize limits (pixels). */
+    protected setDragDelta(delta: number): void {
+        const { config } = this.props
+        this.setState({ deltaSize: clampResizeDelta(this.configSizePx(), delta, (config as any)?.min, (config as any)?.max) })
+    }
+
     calSidebarSize(): number {
         const { config } = this.props
 
@@ -172,6 +192,9 @@ export abstract class BaseSidebarLayout extends React.PureComponent<SidebarProps
             } else {
                 size = `${parseFloat(config.size) + this.state.deltaSize}px`
             }
+        } else if (typeof config.size === 'number' || +config.size > 0) {
+            // EB 1.22: a bare number (saved by some configs) is pixels.
+            size = `${config.size}px`
         } else {
             size = config.size
         }
@@ -214,7 +237,7 @@ export abstract class BaseSidebarLayout extends React.PureComponent<SidebarProps
         return (
             <div
                 css={css`
-        ${this.state.isResizing ? '' : animation}
+        ${slide(config, this.state.isResizing)}
         ${sizeCSS}
         position: ${config.overlay ? 'absolute' : 'relative'};
         overflow: visible;
@@ -359,6 +382,8 @@ export abstract class BaseSidebarLayout extends React.PureComponent<SidebarProps
                     widgetId: this.props.widgetId, icon, iconSize, expanded: this.props.sidebarVisible,
                     width, height, color, style, shouldFlip,
                     border, iconSource,
+                    collapseTooltip: config.collapseTooltip,
+                    expandTooltip: config.expandTooltip,
                     showAsExpressTip: window.jimuConfig.isInBuilder && window.parent?.isExpressBuilder && config.toggleBtn != null && !config.toggleBtn.visible,
                     onClick: this.handleToggleSidebar.bind(this)
                 })}
@@ -371,7 +396,7 @@ export abstract class BaseSidebarLayout extends React.PureComponent<SidebarProps
         const { config } = this.props
         return (
             <div
-                css={this.state.isResizing ? '' : animation}
+                css={slide(config, this.state.isResizing)}
                 className='flex-shrink-0 flex-grow-1 d-flex side-normal'
                 style={{ zIndex: 0, flexBasis: !this.props.sidebarVisible ? '100%' : '0', overflow: 'auto' }}
             >

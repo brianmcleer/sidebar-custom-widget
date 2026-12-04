@@ -63,23 +63,15 @@ class _SidebarLayoutBuilder extends BaseSidebarLayout {
             if (this.props.direction === SidebarType.Horizontal) {
               const sign = utils.isRTL() ? -1 : 1
               if (this.props.config.collapseSide === CollapseSides.First) {
-                this.setState({
-                  deltaSize: Math.round(dx * sign)
-                })
+                this.setDragDelta(Math.round(dx * sign))
               } else {
-                this.setState({
-                  deltaSize: -Math.round(dx * sign)
-                })
+                this.setDragDelta(-Math.round(dx * sign))
               }
             } else {
               if (this.props.config.collapseSide === CollapseSides.First) {
-                this.setState({
-                  deltaSize: Math.round(dy)
-                })
+                this.setDragDelta(Math.round(dy))
               } else {
-                this.setState({
-                  deltaSize: -Math.round(dy)
-                })
+                this.setDragDelta(-Math.round(dy))
               }
             }
           },

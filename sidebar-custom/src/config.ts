@@ -36,6 +36,9 @@ export interface SidebarConfig {
   overlay: boolean
   size: string
   resizable: boolean
+  // EB 1.22: resize limits in pixels (0 or unset means no limit).
+  min?: number
+  max?: number
   toggleBtn: {
     visible: boolean
     icon: ICON_TYPE
@@ -60,6 +63,9 @@ export interface SidebarConfig {
   }
   firstPanelStyle?: any
   secondPanelStyle?: any
+  // EB 1.22: custom toggle button tooltips (empty means the default Collapse / Expand).
+  collapseTooltip?: string
+  expandTooltip?: string
   // ---- Custom (City of Grand Junction) enhancements ----
   // Which events are allowed to auto-expand a collapsed sidebar.
   autoExpand?: {

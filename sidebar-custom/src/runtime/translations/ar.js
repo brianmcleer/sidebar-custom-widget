@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "لا عنصر تخطيط!",
         unknownError: "خطأ مجهول",
         unserializableError: "خطأ غير معقول",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "اختر أداة من شريط الأدوات للبدء",
+        panelHeaderPin: "تثبيت",
+        panelHeaderPinOpen: "تثبيت مفتوحًا",
+        panelHeaderUnpin: "إلغاء التثبيت",
+        panelHeaderClose: "إغلاق"
       })
     }
   }

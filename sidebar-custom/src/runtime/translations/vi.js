@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Không có thành phần bố trí!",
         unknownError: "lỗi không rõ",
         unserializableError: "Lỗi không thể gửi đi được",
-        online101: "Trên mạng 10.1."
+        online101: "Trên mạng 10.1.",
+        placeholderSelectTool: "Chọn một công cụ trên thanh công cụ để bắt đầu",
+        panelHeaderPin: "Ghim",
+        panelHeaderPinOpen: "Ghim mở",
+        panelHeaderUnpin: "Bỏ ghim",
+        panelHeaderClose: "Đóng"
       })
     }
   }

@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Ingen layout komponent!",
         unknownError: "ukjent feil",
         unserializableError: "uiserbar feil",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Velg et verktøy på verktøylinjen for å komme i gang",
+        panelHeaderPin: "Fest",
+        panelHeaderPinOpen: "Fest åpen",
+        panelHeaderUnpin: "Løsne",
+        panelHeaderClose: "Lukk"
       })
     }
   }

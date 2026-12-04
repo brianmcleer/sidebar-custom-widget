@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "沒有布局元件 !",
         unknownError: "未知的錯誤",
         unserializableError: "不串連的錯誤",
-        online101: "网易 10.1."
+        online101: "网易 10.1.",
+        placeholderSelectTool: "從工具列中選擇一個工具以開始",
+        panelHeaderPin: "固定",
+        panelHeaderPinOpen: "保持開啟",
+        panelHeaderUnpin: "取消固定",
+        panelHeaderClose: "關閉"
       })
     }
   }

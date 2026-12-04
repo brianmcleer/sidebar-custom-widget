@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Sem componente de layout!",
         unknownError: "erro desconhecido",
         unserializableError: "erro inserializável",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Selecione uma ferramenta na barra de ferramentas para começar",
+        panelHeaderPin: "Afixar",
+        panelHeaderPinOpen: "Afixar aberto",
+        panelHeaderUnpin: "Desafixar",
+        panelHeaderClose: "Fechar"
       })
     }
   }

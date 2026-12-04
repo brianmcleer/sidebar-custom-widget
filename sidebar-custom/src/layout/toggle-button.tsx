@@ -60,6 +60,8 @@ export interface SidebarControllerProps {
   style: any
   widgetId: string
   showAsExpressTip?: boolean
+  collapseTooltip?: string
+  expandTooltip?: string
   onClick: (e) => void
 }
 
@@ -124,6 +126,7 @@ export class SidebarController extends React.PureComponent<SidebarControllerProp
         display: none;
         transform: ${toggleBtnTransform};
         opacity: 0.75;
+        padding: 0;
         border: 1px solid var(--sys-color-divider-secondary);
         background-color: var(--sys-color-surface-overlay);
         cursor: pointer;
@@ -193,19 +196,28 @@ export class SidebarController extends React.PureComponent<SidebarControllerProp
     })
   }
 
+  // Keep the show/hide control visible while focus moves between the two buttons; hide it once focus leaves.
+  handleBlur = (e: any): void => {
+    const next = e?.relatedTarget as Node | null
+    if (this.ref && (!next || !this.ref.contains(next))) this.ref.classList.remove('active')
+  }
+
   render (): React.JSX.Element {
-    const { icon, iconSize, iconSource, style, expanded, shouldFlip, color, showAsExpressTip, onClick } = this.props
+    const { icon, iconSize, iconSource, style, expanded, shouldFlip, color, showAsExpressTip, collapseTooltip, expandTooltip, onClick } = this.props
     const rotate = shouldFlip ? 180 : 0
-    const title = i18n.getIntl().formatMessage({ id: expanded ? 'collapse' : 'expand' })
+    // EB 1.22: a custom tooltip from the settings wins over the default Collapse / Expand.
+    const title = (expanded ? collapseTooltip : expandTooltip) || i18n.getIntl().formatMessage({ id: expanded ? 'collapse' : 'expand' })
     const isExpressMode = window.jimuConfig.isInBuilder && window.parent.isExpressBuilder
+    const visibleLabel = i18n.getIntl().formatMessage({ id: showAsExpressTip ? 'clickToShow' : 'clickToHide' })
     return (
       <ThemeSwitchComponent useTheme2={showAsExpressTip}>
-        <div ref={(elem) => { this.ref = elem }} css={this.getStyle(isExpressMode)} onMouseLeave={() => { this.ref.classList.remove('active') }}>
+        <div ref={(elem) => { this.ref = elem }} css={this.getStyle(isExpressMode)} onMouseLeave={() => { this.ref.classList.remove('active') }} onBlur={this.handleBlur}>
           <Button
-            className='sidebar-controller d-flex justify-content-center align-items-center'
+            className='sidebar-controller jimu-outline-inside d-flex justify-content-center align-items-center'
             style={this.flipStyle(style)} onClick={onClick}
             aria-expanded={expanded} aria-label={title} title={title}
             onMouseEnter={() => { this.ref.classList.add('active') }}
+            onFocus={() => { this.ref?.classList.add('active') }}
           >
             <Icon
               className='icon' rotate={expanded ? 0 + rotate : 180 + rotate}
@@ -214,9 +226,16 @@ export class SidebarController extends React.PureComponent<SidebarControllerProp
           </Button>
           {isExpressMode && this.isMainSizeMode() && (
             <ThemeSwitchComponent useTheme2={window.jimuConfig.isInBuilder}>
-              <div className='toggle-visible-btn rounded-circle' title={i18n.getIntl().formatMessage({ id: showAsExpressTip ? 'clickToShow' : 'clickToHide' })} onClick={this.toggleVisible}>
+              {/* A real button so the builder's show/hide control is reachable with Tab and works with Enter or Space. */}
+              <button
+                type='button'
+                className='toggle-visible-btn rounded-circle jimu-outline-inside'
+                title={visibleLabel}
+                aria-label={visibleLabel}
+                onClick={this.toggleVisible}
+              >
                 {showAsExpressTip ? <InvisibleOutlined color='var(--sys-color-action-text)'/> : <VisibleOutlined color='var(--sys-color-action-text)'/>}
-              </div>
+              </button>
             </ThemeSwitchComponent>
           )}
         </div>

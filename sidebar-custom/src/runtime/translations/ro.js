@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Nici o componentă de aspect!",
         unknownError: "Eroare necunoscută",
         unserializableError: "eroare inoperabilă",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Selectați un instrument din bara de instrumente pentru a începe",
+        panelHeaderPin: "Fixare",
+        panelHeaderPinOpen: "Fixare deschis",
+        panelHeaderUnpin: "Anulare fixare",
+        panelHeaderClose: "Închidere"
       })
     }
   }

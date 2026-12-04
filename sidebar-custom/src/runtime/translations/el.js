@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Δεν υπάρχει διάταξη!",
         unknownError: "άγνωστο σφάλμα",
         unserializableError: "σφάλμα μη ανιχνεύσιμο",
-        online101: "Σε σύνδεση 10.1."
+        online101: "Σε σύνδεση 10.1.",
+        placeholderSelectTool: "Επιλέξτε ένα εργαλείο από τη γραμμή εργαλείων για να ξεκινήσετε",
+        panelHeaderPin: "Καρφίτσωμα",
+        panelHeaderPinOpen: "Καρφίτσωμα ανοιχτό",
+        panelHeaderUnpin: "Ξεκαρφίτσωμα",
+        panelHeaderClose: "Κλείσιμο"
       })
     }
   }

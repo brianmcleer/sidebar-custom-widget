@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Компонента макета нет!",
         unknownError: "Неизвестная ошибка",
         unserializableError: "несериализируемая ошибка",
-        online101: "Онлайн 10.1."
+        online101: "Онлайн 10.1.",
+        placeholderSelectTool: "Выберите инструмент на панели инструментов, чтобы начать",
+        panelHeaderPin: "Закрепить",
+        panelHeaderPinOpen: "Закрепить открытой",
+        panelHeaderUnpin: "Открепить",
+        panelHeaderClose: "Закрыть"
       })
     }
   }

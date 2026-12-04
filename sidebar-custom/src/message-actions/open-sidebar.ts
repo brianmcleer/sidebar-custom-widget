@@ -43,7 +43,11 @@ export default class OpenSidebarAction extends AbstractMessageAction {
   onExecute (message: Message, actionConfig?: ActionConfig): Promise<boolean> | boolean {
     if (message.type === MessageType.DataRecordsSelectionChange) {
       const dsMsg = message as DataRecordsSelectionChangeMessage
+      const autoCloseWhenNoSelection = actionConfig?.autoCloseWhenNoSelection || false
       if (!dsMsg.records || dsMsg.records.length === 0) {
+        if (autoCloseWhenNoSelection) {
+          getAppStore().dispatch(appActions.widgetStatePropChange(this.widgetId, 'collapse', false))
+        }
         return true
       }
       if (actionConfig?.useDataSources?.length > 0) {

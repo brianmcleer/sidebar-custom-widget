@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "Ei mingit paigutuskomponenti!",
         unknownError: "tundmatu viga",
         unserializableError: "seeriaviisiline viga",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "Alustamiseks valige tööriistaribalt tööriist",
+        panelHeaderPin: "Kinnita",
+        panelHeaderPinOpen: "Kinnita avatuna",
+        panelHeaderUnpin: "Vabasta",
+        panelHeaderClose: "Sulge"
       })
     }
   }

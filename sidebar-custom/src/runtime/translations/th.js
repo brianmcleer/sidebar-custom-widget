@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "ไม่มีส่วนประกอบผังแป้นพิมพ์!",
         unknownError: "ข้อผิดพลาดไม่ทราบสาเหตุ",
         unserializableError: "ข้อผิดพลาดที่ไม่สามารถตรวจสอบได้",
-        online101: "Online 10.1."
+        online101: "Online 10.1.",
+        placeholderSelectTool: "เลือกเครื่องมือจากแถบเครื่องมือเพื่อเริ่มต้น",
+        panelHeaderPin: "ปักหมุด",
+        panelHeaderPinOpen: "ปักหมุดให้เปิดไว้",
+        panelHeaderUnpin: "เลิกปักหมุด",
+        panelHeaderClose: "ปิด"
       })
     }
   }

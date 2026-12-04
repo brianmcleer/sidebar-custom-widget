@@ -7,6 +7,7 @@ A customized version of Esri's Sidebar widget for ArcGIS Experience Builder. It 
 - Auto-expand on table open. When a collapsed sidebar contains a Table widget and a user runs "Add to table" or "View in table", the sidebar expands automatically so the table is visible.
 - Auto-expand for widget controllers. A collapsed sidebar also expands when a widget inside a Widget Controller is opened, so the controller content is not stuck behind a collapsed panel.
 - Everything from the stock Sidebar widget: two configurable panels (FIRST and SECOND), fixed layouts, the toggle button with its configurable colors and border, and the toggle and open message actions.
+- Stock Sidebar 1.22 additions: minimum and maximum resize limits in pixels (shown when Resizable is on), custom tooltips for the collapse and expand button (translatable in the builder's language settings), and an "Open sidebar" message action option to close the sidebar again when the selection is cleared.
 
 Options added by the City of Grand Junction build, each with a safe default so existing apps behave exactly as before:
 
@@ -25,7 +26,7 @@ The auto-expand behavior was inspired by a solution from Jeffrey Thompson ("The 
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition 1.19 or 1.20 (built and tested on these; they run React 19).
+- ArcGIS Experience Builder Developer Edition 1.22 (built for 1.22, Maps SDK for JavaScript 5.2). 1.19 to 1.21 also run React 19 but are no longer tested.
 - Experience Builder 1.18 and earlier run React 18 and are not supported.
 
 ## Install
@@ -38,7 +39,7 @@ The auto-expand behavior was inspired by a solution from Jeffrey Thompson ("The 
    ```
 
    Do not nest it a second level deep (for example `widgets/sidebar-custom/sidebar-custom/`). A second-level nest is the usual reason a widget does not register.
-3. From the `client` folder, run `npm install`. Experience Builder installs widget dependencies automatically from `package.json`. This widget declares no extra dependencies, so this step is just the standard client install.
+3. From the `client` folder, run the standard client install (`pnpm install` on EB 1.21 and later, `npm install` on 1.20 and earlier). This widget declares no extra dependencies.
 4. Start or restart the client (`npm start`), then hard-refresh the builder (Ctrl+Shift+R).
 
 The widget then appears in the builder's widget panel as "Sidebar Custom."
@@ -77,6 +78,8 @@ All added options live on the widget config and each has a setting in the "Behav
 - `badge`: when enabled, a dot is shown on the toggle button if the collapsed content changes while the sidebar is collapsed; it clears on expand.
 - `panelHeader`: when enabled, the hosted panel gets a small header bar with Pin and Close. Pinning suppresses the responsive and on-close auto-collapse until unpinned.
 - `publishToggle`: when enabled, the widget publishes a String Selection Change message of `"expanded"` or `"collapsed"` on each toggle. Other widgets subscribe through a standard message action. This requires `"STRING_SELECTION_CHANGE"` in the manifest `publishMessages`, which ships with the widget.
+- `min` and `max`: resize limits in pixels while dragging the divider. Empty or 0 means no limit.
+- `collapseTooltip` and `expandTooltip`: custom text for the toggle button. Empty means the default Collapse and Expand.
 - `deepLink`: when enabled, the collapsed or expanded state is written to a widget-scoped URL parameter (`sb_<widgetId>`) and restored on load. It uses the browser History API rather than Experience Builder's URL-parameters system, so it does not appear in the builder's URL-parameters configuration UI. On small screens the responsive setting may take precedence after load.
 
 ## Usage telemetry

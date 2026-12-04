@@ -15,7 +15,12 @@ System.register([], function (e) {
         noLayoutComponent: "No hi ha component de disposició!",
         unknownError: "error desconegut",
         unserializableError: "Error no llegible",
-        online101: "En línia 10.1."
+        online101: "En línia 10.1.",
+        placeholderSelectTool: "Seleccioneu una eina de la barra d'eines per començar",
+        panelHeaderPin: "Fixa",
+        panelHeaderPinOpen: "Fixa obert",
+        panelHeaderUnpin: "No fixis",
+        panelHeaderClose: "Tanca"
       })
     }
   }
