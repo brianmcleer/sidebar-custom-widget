@@ -4,7 +4,7 @@
 
 A customized ArcGIS Experience Builder Sidebar widget for the City of Grand Junction, CO. It extends Esri's stock Sidebar widget so a collapsed sidebar expands automatically when a table is opened with "Add to table" or "View in table", and when a widget inside a Widget Controller is opened, keeping that content visible instead of hidden behind a collapsed panel. On top of that it adds a set of opt-in behaviors, each off or set to its original default so existing apps are unchanged until configured.
 
-The downloadable widget lives in the `sidebar-custom` subfolder. Download a release, drop that folder into your Experience Builder install, and run the standard client `npm install`. See the widget's own README for the full feature list, configuration reference, and install steps.
+The downloadable widget lives in the `sidebar-custom` subfolder. Download a release, drop that folder into your Experience Builder install, and run the standard client install (`pnpm install` on Experience Builder 1.21 and later). See the widget's own README for the full feature list, configuration reference, and install steps.
 
 ## Features at a glance
 
